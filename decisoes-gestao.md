@@ -242,6 +242,34 @@ Detalhes no `arquitetura-mvp.md` (módulo 8). Decidido pela Paula: reserva por d
   - Proposta: avisar os moradores de que, a partir da abertura, o pedido é pelo portal; a gestão continua registrando os que chegarem por outros meios.
   - Decisão:
 
+## 12. Ocorrências: notificações e multas (05/12/2026)
+
+Detalhes no `arquitetura-mvp.md` (módulo 9). Decidido pela Paula: registram o síndico, o subsíndico, o presidente do conselho e a administradora; só o síndico multa; todo o conselho vê; reincidência é o mesmo tipo nos últimos 12 meses; da casa, só o responsável vê e recorre; o recurso é decidido pelo síndico e pelo conselho; abrir a notificação no portal é a ciência da casa; sem leitura, carta impressa (com duas testemunhas se recusar).
+
+- [ ] **Salário mínimo de referência da multa** ⚙️
+  - Hoje: R$ 1.884,75 (piso regional do RS, faixa 1, desde maio de 2026). A primeira multa é a metade (R$ 942,38) e dobra a cada reincidência do mesmo tipo, até 10 salários.
+  - Proposta: confirmar se o Regimento fala do mínimo nacional ou do regional, e qual faixa.
+  - Decisão:
+
+- [ ] **Prazo para recorrer** ⚙️
+  - Hoje: 15 dias da ciência (leitura no portal ou entrega da carta). O recurso não suspende a cobrança.
+  - Proposta: manter; o Regimento não fixa prazo.
+  - Decisão:
+
+- [ ] **Dias sem leitura até a carta impressa** ⚙️
+  - Hoje: 5 dias. Depois disso, a gestão vê o alerta, imprime a carta e registra a entrega.
+  - Decisão:
+
+- [ ] **Tipos de infração** ⚙️
+  - Hoje: 14 tipos sugeridos a partir do Regimento Interno (2 ligados ao salão), editáveis em Ocorrências → Tipos.
+  - Proposta: o conselho revisa os nomes e as regras, que vão no texto da notificação.
+  - Decisão:
+
+- [ ] **Textos oficiais da notificação e da multa** ⚙️
+  - Hoje: um texto sugerido (configurações `ocorrencias.texto_notificacao` e `ocorrencias.texto_multa`), guardado em cada notificação no momento do envio.
+  - Proposta: o síndico e a administradora revisam antes da abertura.
+  - Decisão:
+
 ---
 
 ## Para a Paula decidir (não precisa da reunião)
