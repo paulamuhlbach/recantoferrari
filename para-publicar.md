@@ -2,7 +2,7 @@
 
 Lista do que precisa ser feito quando o portal sair da máquina de desenvolvimento e for para o ar. Vale para a primeira publicação; marque cada item quando estiver pronto. Os testes até agora rodaram com SQLite, o Gmail pessoal e o site em `localhost`, e nada disso vai para a produção.
 
-Atualizada em 04/12/2026.
+Atualizada em 05/12/2026.
 
 ## 0. Roteiro até a produção (combinado em 31/10/2026)
 
@@ -54,7 +54,9 @@ A ordem definida pela Paula, com as sugestões aceitas para cada etapa.
 - [ ] Na API, configurar `DATABASE_URL` com essa conexão.
 - [ ] Rodar as migrações: `python -m alembic upgrade head`. Elas já foram testadas em PostgreSQL 16.
 - [ ] Criar o primeiro síndico: `python criar_primeiro_sindico.py`.
-- [ ] Ligar o backup diário do provedor e testar uma restauração pelo menos uma vez.
+- [x] Backup diário com cópia fora da VPS (05/12/2026): todo dia às 3h, banco e arquivos de cada ambiente, guardados 14 dias na VPS e copiados para o Google Drive (`drive:recantoferrari-backups`, acesso do rclone só à própria pasta). **Provisório**: no Drive pessoal da Paula, com os dados fictícios da homologação. Como configurar: `deploy/README.md` do backend.
+- [ ] **Antes da produção**: trocar o destino para o Drive do condomínio e criptografar os arquivos (destino `crypt` do rclone), porque os backups da produção terão dados reais dos moradores.
+- [ ] Testar uma restauração pelo menos uma vez (na homologação, com um backup trazido do Drive).
 - [ ] Conferir o cron das tarefas diárias (lembrete da véspera das reservas do salão, `portal tarefas`, às 8h; ver `deploy/README.md` no backend).
 - [ ] Não levar o `condominio.db` de desenvolvimento: ele só tem dados de teste.
 - [ ] **Nunca rodar `dados_ficticios.py` no banco de produção**: ele cria o condomínio de exemplo e, com `--apagar`, apaga tudo. O script recusa bancos que não sejam SQLite, a menos que se passe `--permitir-outro-banco`.
@@ -145,5 +147,5 @@ O projeto "Recanto Ferrari" no Google Cloud e o ID do cliente foram criados em 1
 ## 9. Depois de publicado
 
 - [ ] Acompanhar os e-mails com falha (tabela `emails_enviados`) e, na Brevo, os **logs** (Transacional → Logs: entregue, devolvido, bloqueado) e os **contatos bloqueados** (ver a seção 4).
-- [ ] Conferir o backup do banco e das fotos uma vez por mês.
+- [ ] Conferir o backup do banco e das fotos uma vez por mês: se as cópias do dia aparecem no Drive e se o log (`/var/log/recantoferrari-backup.log`) não avisa "sem cópia fora da VPS". Apagar no Drive as cópias muito antigas (lá nada é apagado sozinho).
 - [ ] A cada nova versão: `git pull` no servidor (ou deploy automático), `python -m pip install -r requirements.txt`, `python -m alembic upgrade head` e um novo `npm run build` do site.
