@@ -2,7 +2,7 @@
 
 Lista do que precisa ser feito quando o portal sair da máquina de desenvolvimento e for para o ar. Vale para a primeira publicação; marque cada item quando estiver pronto. Os testes até agora rodaram com SQLite, o Gmail pessoal e o site em `localhost`, e nada disso vai para a produção.
 
-Atualizada em 01/11/2026.
+Atualizada em 04/12/2026.
 
 ## 0. Roteiro até a produção (combinado em 31/10/2026)
 
@@ -25,7 +25,7 @@ A ordem definida pela Paula, com as sugestões aceitas para cada etapa.
 8. [ ] **Fase 4** (WhatsApp, apps externos configuráveis e botão "Pagar o condomínio"), testada primeiro na homologação.
 
 **Adiantar durante os passos 1 e 2** (coisas que demoram e não dependem dos testes):
-- [ ] E-mail do condomínio no domínio `recantoferrari.com.br` (que a Paula já tem), com SPF e DKIM no DNS (sem isso, os convites caem no spam).
+- [x] E-mail do condomínio no domínio `recantoferrari.com.br` (que a Paula já tem), com DKIM e DMARC no DNS (sem isso, os convites caem no spam). **Feito em 04/12/2026 com a Brevo** (ver a seção 4).
 - [ ] Revisão jurídica do termo de confidencialidade, da política de privacidade e dos termos de uso, e a cláusula de proteção de dados no contrato com a Auxiliadora Predial.
 - [x] Escolha da hospedagem: **VPS da Hostinger** (decisão da Paula, 01/11/2026). Ver a seção 1.
 
@@ -45,7 +45,7 @@ A ordem definida pela Paula, com as sugestões aceitas para cada etapa.
   - **Dá para migrar depois** para uma hospedagem gerenciada sem perder nada: o banco é PostgreSQL padrão (cópia com `pg_dump`), os arquivos ficam numa pasta, as configurações só no `.env`, e o domínio é apontado para o novo endereço. Por isso tudo roda em contêineres desde o começo. Roteiro de migração a escrever junto com a instalação.
 - [x] **Banco de dados PostgreSQL**: na própria VPS, um banco por ambiente, com backup diário guardado fora da VPS.
 - [x] **Onde ficam os arquivos** (fotos dos pets e do hidrômetro, anexos da ouvidoria, PDFs): na pasta de arquivos de cada ambiente, no disco da VPS (persistente), com backup diário junto do banco.
-- [ ] **Serviço de e-mail transacional** com endereço do domínio do condomínio: Brevo (grátis até 300 por dia), Amazon SES ou Resend.
+- [x] **Serviço de e-mail transacional** (decisão da Paula, 04/12/2026): **Brevo, plano grátis** (até 300 e-mails por dia, bem acima do que o portal envia), com o remetente `portal@recantoferrari.com.br`. Comparados: o Gmail (remetente @gmail.com, preso a uma conta pessoal), o e-mail pago da Hostinger (bom para caixas que recebem, fraco para envio automático) e o Resend (grátis só até 100 por dia). A Brevo só envia: as respostas vão para o `EMAIL_RESPONDER_PARA`. Trocar de serviço depois é só mudar o `.env` (o portal usa SMTP comum). Detalhes na seção 4.
 - [x] **Responsável técnico** pela hospedagem, pelas senhas e pelos backups: **a Paula** (01/11/2026). Guardar os acessos num cofre de senhas, não em planilha.
 
 ## 2. Banco de dados
@@ -71,24 +71,45 @@ Nunca subir o `.env` para o Git. No PaaS, as variáveis são preenchidas no pain
 | `CORS_ORIGINS` | Endereço público do site, ex.: `https://portal.recantoferrari.com.br` |
 | `SITE_URL` | Mesmo endereço do site. É usado nos links dos e-mails (convite, criar acesso). |
 | `EMAIL_MODO` | `smtp` |
-| `SMTP_HOST`, `SMTP_PORTA`, `SMTP_SEGURANCA`, `SMTP_USUARIO`, `SMTP_SENHA` | Dados do serviço de e-mail transacional (não o Gmail pessoal) |
-| `EMAIL_REMETENTE` | Ex.: `nao-responda@recantoferrari.com.br` |
+| `SMTP_HOST`, `SMTP_PORTA`, `SMTP_SEGURANCA`, `SMTP_USUARIO`, `SMTP_SENHA` | Brevo: `smtp-relay.brevo.com`, `587`, `starttls`, o login SMTP da conta (`…@smtp-brevo.com`) e uma **chave SMTP só da produção** (ver a seção 4) |
+| `EMAIL_REMETENTE` | `portal@recantoferrari.com.br` (remetente verificado na Brevo) |
 | `EMAIL_REMETENTE_NOME` | Condomínio Recanto Ferrari |
-| `EMAIL_RESPONDER_PARA` | E-mail da administração, se as respostas devem ir para alguém |
+| `EMAIL_RESPONDER_PARA` | E-mail da administração (decisão da Paula, 04/12/2026; endereço a informar). A Brevo não recebe e-mails: sem isto, as respostas dos moradores se perdem |
 | `GOOGLE_CLIENT_ID` | O mesmo ID do cliente já criado (ver item 5) |
 | `PASTA_ARQUIVOS` | Caminho do disco persistente (ou trocar pelo bucket) |
 | `AMBIENTE` | `producao` na produção e `homologacao` na homologação (faixa "Ambiente de testes" em todas as telas, com o texto de `ambiente.faixa_texto`) |
-| `EMAIL_CAIXA_TESTES` | Só na homologação: a caixa que recebe todos os e-mails (ex.: `testes@recantoferrari.com.br`). Sem ela, os e-mails da homologação não saem. |
+| `EMAIL_CAIXA_TESTES` | Só na homologação: a caixa que recebe todos os e-mails (hoje, o Gmail da Paula). Sem ela, os e-mails da homologação não saem. |
 | `CONFIAR_NO_PROXY` | `true` quando a API estiver atrás de proxy (o normal em PaaS), para o registro de atividades gravar o IP real de quem acessou |
 
 ## 4. E-mail
 
-- [ ] Criar a conta no serviço escolhido e validar o domínio.
-- [ ] Colocar no DNS do domínio os registros que o serviço pedir (**SPF**, **DKIM** e, de preferência, **DMARC**). Sem eles, os convites caem no spam.
-- [ ] Preencher as variáveis `SMTP_*` e `EMAIL_REMETENTE` na API.
-- [ ] Testar no servidor: `python -m app.emails seu@email.com`.
+Serviço: **Brevo, plano grátis** (decisão da Paula, 04/12/2026). A conta é da Paula. Como configurar o servidor: `deploy/README.md` do backend, seção "E-mail".
+
+**Feito em 04/12/2026 (homologação):**
+- [x] Conta na Brevo e domínio `recantoferrari.com.br` **autenticado** (sem o "subdomínio de marca", que é opcional e só muda o endereço dos links).
+- [x] Registros no DNS do Registro.br (modo avançado), com os valores que a Brevo mostra em **Remetentes, domínios e IPs → Domínios**:
+
+  | Tipo | Nome | Valor |
+  |---|---|---|
+  | TXT | (em branco, a raiz) | `brevo-code:…` |
+  | CNAME | `brevo1._domainkey` | `b1.recantoferrari-com-br.dkim.brevo.com` |
+  | CNAME | `brevo2._domainkey` | `b2.recantoferrari-com-br.dkim.brevo.com` |
+  | TXT | `_dmarc` | `v=DMARC1; p=none; rua=mailto:rua@dmarc.brevo.com` |
+
+  Os registros A de `portal` e `testes` (IP da VPS) continuam iguais. O SPF não é preciso: a Brevo só o pede com IP dedicado. O `p=none` do DMARC só monitora; pode endurecer (`quarantine`) depois de algumas semanas sem problemas. O domínio só pode ter **um** `_dmarc`.
+- [x] Remetente **Condomínio Recanto Ferrari `<portal@recantoferrari.com.br>`**, verificado. O endereço não precisa existir como caixa. A Brevo cria também um remetente com o e-mail da conta (@gmail.com), que não deve ser usado.
+- [x] Chave SMTP "Portal homologação" no `.env` da homologação. O login SMTP fica em **Configurações → SMTP e API → SMTP**.
+- [x] **Só a VPS envia**: em **Segurança → IPs autorizados**, os dois endereços da VPS (`187.41.112.45` e `2a02:4780:6e:1233::1`), e o bloqueio de IPs não autorizados ligado para as chaves SMTP e de API. Se a VPS mudar de IP, o e-mail para até o IP novo ser autorizado.
+- [x] Testes: `portal testar-email` e um "Esqueci minha senha" chegaram na caixa de entrada do Gmail, com **SPF, DKIM (recantoferrari.com.br) e DMARC aprovados** ("Mostrar original" no Gmail).
+
+**Para a produção:**
+- [ ] Gerar outra chave SMTP, **"Portal produção"** (cada ambiente com a sua; dá para trocar uma sem mexer na outra). A Brevo mostra a chave uma vez só.
+- [ ] Preencher no `producao.env` as variáveis da seção 3, com o `EMAIL_RESPONDER_PARA` da administração.
+- [ ] Testar: `portal testar-email producao seu@email.com`.
 - [ ] Mandar um convite de verdade e conferir se o link abre o site público (não `localhost`).
-- [ ] Apagar a senha de app do Gmail usada nos testes (myaccount.google.com/apppasswords).
+- [ ] Apagar a senha de app do Gmail usada nos testes (myaccount.google.com/apppasswords), quando não for mais usada no computador.
+
+**"Cancelar inscrição" no Gmail:** a Brevo põe em todos os e-mails, também nos do sistema, o cabeçalho que faz o Gmail mostrar "Cancelar inscrição" ao lado do remetente. No plano grátis não dá para tirar (só no Enterprise). Se o morador clicar, a Brevo **para de entregar** os e-mails do portal para ele (senha, convites, ouvidoria), e o portal não fica sabendo. Quando alguém disser que não recebe mais: Brevo → **Transacional → Contatos bloqueados** → desbloquear o e-mail. Vale dizer no comunicado aos moradores para não cancelar a inscrição dos e-mails do portal.
 
 ## 5. Login com Google
 
@@ -123,6 +144,6 @@ O projeto "Recanto Ferrari" no Google Cloud e o ID do cliente foram criados em 1
 
 ## 9. Depois de publicado
 
-- [ ] Acompanhar os e-mails com falha (tabela `emails_enviados`).
+- [ ] Acompanhar os e-mails com falha (tabela `emails_enviados`) e, na Brevo, os **logs** (Transacional → Logs: entregue, devolvido, bloqueado) e os **contatos bloqueados** (ver a seção 4).
 - [ ] Conferir o backup do banco e das fotos uma vez por mês.
 - [ ] A cada nova versão: `git pull` no servidor (ou deploy automático), `python -m pip install -r requirements.txt`, `python -m alembic upgrade head` e um novo `npm run build` do site.

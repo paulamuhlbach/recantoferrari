@@ -180,6 +180,7 @@ Detalhes no [para-publicar.md](para-publicar.md).
 
 - [ ] **Domínio** (ex.: `portal.recantoferrari.com.br`): quem registra e paga.
 - [ ] **Hospedagem e e-mail do condomínio**: provedor e custo mensal.
+  - Hoje (decisões da Paula): VPS da Hostinger (01/11/2026) e e-mail pela Brevo, plano grátis, com o remetente `portal@recantoferrari.com.br` (04/12/2026). O custo mensal é só o da VPS. As respostas dos moradores aos e-mails do portal vão para o e-mail da administração (falta informar o endereço).
 - [ ] **Responsável técnico** pelas senhas, pela hospedagem e pelos backups.
 - [ ] **Canal para dúvidas dos moradores** nas primeiras semanas.
 
