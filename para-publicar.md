@@ -38,7 +38,7 @@ A ordem definida pela Paula, com as sugestões aceitas para cada etapa.
 
 - [x] **Domínio**: `recantoferrari.com.br`, já registrado pela Paula (01/11/2026).
 - [x] **Endereços**: produção em `portal.recantoferrari.com.br` e homologação em `testes.recantoferrari.com.br`, cada um com a API no mesmo endereço, em `/api` (sem um subdomínio só para a API e sem CORS). No DNS, os dois apontam para o IP da VPS.
-- [ ] `recantoferrari.com.br` e `www.recantoferrari.com.br` levando ao portal (pedido da Paula, 06/12/2026): registros A no Registro.br para o IP da VPS e os dois em `DOMINIOS_REDIRECIONAR` no `proxy.env` (ver `deploy/README.md` do backend).
+- [x] `recantoferrari.com.br` e `www.recantoferrari.com.br` levando ao portal (pedido da Paula, 06/12/2026; no ar no mesmo dia, com HTTPS próprio e redirecionamento 302): registros A no Registro.br para o IP da VPS e os dois em `DOMINIOS_REDIRECIONAR` no `proxy.env` (ver `deploy/README.md` do backend).
 - [x] **Hospedagem** (decisão da Paula, 01/11/2026): **VPS da Hostinger, plano KVM 2** (2 vCPU, 8 GB de RAM, 100 GB NVMe), **servidor no Brasil**, **Ubuntu sem painel**. Na mesma VPS ficam a API, o site, o PostgreSQL e os arquivos, com **dois ambientes separados** (homologação e produção), cada um com o seu banco e a sua pasta de arquivos.
   - Comparadas em 01/11/2026: Render (gerenciada, em dólar, cerca de 2 a 4 vezes mais cara com os dois ambientes), Square Cloud (gerenciada e brasileira, mas nova e focada em bots; os arquivos exigiriam mudar o código), Magalu Cloud (mais trabalhosa de montar) e Locaweb (sem vantagem sobre a Hostinger). A Hostinger compartilhada não roda Python: tem que ser VPS.
   - É autogerenciada: atualizações do sistema, segurança, HTTPS e backups ficam com o responsável técnico. A instalação fica automatizada (Docker, HTTPS automático, backup diário fora da VPS, roteiro de atualização).
@@ -51,14 +51,14 @@ A ordem definida pela Paula, com as sugestões aceitas para cada etapa.
 
 ## 2. Banco de dados
 
-- [ ] Criar o banco PostgreSQL e anotar a conexão (`postgresql://usuario:senha@host:5432/banco`).
-- [ ] Na API, configurar `DATABASE_URL` com essa conexão.
-- [ ] Rodar as migrações: `python -m alembic upgrade head`. Elas já foram testadas em PostgreSQL 16.
-- [ ] Criar o primeiro síndico: `python criar_primeiro_sindico.py`.
+- [x] Criar o banco PostgreSQL e anotar a conexão (`postgresql://usuario:senha@host:5432/banco`). (produção no ar para testes em 06/12/2026, pelo `portal atualizar producao`): contêiner `rf-producao` (db), senha sorteada pelo `portal configurar producao`.
+- [x] Na API, configurar `DATABASE_URL` com essa conexão (no `producao.env`).
+- [x] Rodar as migrações: `python -m alembic upgrade head`. Elas já foram testadas em PostgreSQL 16. Na produção, rodam ao subir (06/12/2026: `a7c9e1f3b5d7`).
+- [x] Criar o primeiro síndico: `python criar_primeiro_sindico.py` (`portal primeiro-sindico producao`). **Em 06/12/2026, a Paula, só para os testes**: antes dos dados reais, limpar o banco da produção e criar o síndico de verdade.
 - [x] Backup diário com cópia fora da VPS (05/12/2026): todo dia às 3h, banco e arquivos de cada ambiente, guardados 14 dias na VPS e copiados para o Google Drive (acesso do rclone só à própria pasta). Até 06/12/2026, no Drive pessoal da Paula, só com os dados fictícios da homologação. Como configurar: `deploy/README.md` do backend.
 - [x] Cópia no Drive do condomínio e criptografada (06/12/2026): destino `backup-cripto:` (rclone `crypt`, conteúdo e nomes criptografados) por cima do Google Drive do condomínio, porque os backups da produção terão dados reais dos moradores. As duas senhas da criptografia ficam no cofre de senhas da Paula: sem elas, ninguém abre os backups. Restauração testada na homologação.
-- [ ] Testar uma restauração pelo menos uma vez (na homologação, com um backup trazido do Drive).
-- [ ] Conferir o cron das tarefas diárias (lembrete da véspera das reservas do salão, `portal tarefas`, às 8h; ver `deploy/README.md` no backend).
+- [x] Testar uma restauração pelo menos uma vez (na homologação, com um backup trazido do Drive). Feito em 06/12/2026, 19h38 (`portal restaurar`, que pede para digitar RESTAURAR): 77 usuários e 410 arquivos iguais aos de antes, login funcionando.
+- [x] Conferir o cron das tarefas diárias (lembrete da véspera das reservas do salão, `portal tarefas`, às 8h; ver `deploy/README.md` no backend). Conferido em 06/12/2026: `portal backup todos` às 3h e `portal tarefas todos` às 8h, os dois com a produção. Backup da produção com cópia em `backup-cripto:producao`.
 - [ ] Não levar o `condominio.db` de desenvolvimento: ele só tem dados de teste.
 - [ ] **Nunca rodar `dados_ficticios.py` no banco de produção**: ele cria o condomínio de exemplo e, com `--apagar`, apaga tudo. O script recusa bancos que não sejam SQLite, a menos que se passe `--permitir-outro-banco`.
 
@@ -77,7 +77,7 @@ Nunca subir o `.env` para o Git. No PaaS, as variáveis são preenchidas no pain
 | `SMTP_HOST`, `SMTP_PORTA`, `SMTP_SEGURANCA`, `SMTP_USUARIO`, `SMTP_SENHA` | Brevo: `smtp-relay.brevo.com`, `587`, `starttls`, o login SMTP da conta (`…@smtp-brevo.com`) e uma **chave SMTP só da produção** (ver a seção 4) |
 | `EMAIL_REMETENTE` | `portal@recantoferrari.com.br` (remetente verificado na Brevo) |
 | `EMAIL_REMETENTE_NOME` | Condomínio Recanto Ferrari |
-| `EMAIL_RESPONDER_PARA` | E-mail da administração (decisão da Paula, 04/12/2026; endereço a informar). A Brevo não recebe e-mails: sem isto, as respostas dos moradores se perdem |
+| `EMAIL_RESPONDER_PARA` | `condominiorecantoferrari@gmail.com`, o Gmail do condomínio (decisão da Paula, 06/12/2026; a mesma conta do Drive e do Google Cloud, que não depende de quem é síndico). A Brevo não recebe e-mails: sem isto, as respostas dos moradores se perdem |
 | `GOOGLE_CLIENT_ID` | O mesmo ID do cliente já criado (ver item 5) |
 | `PASTA_ARQUIVOS` | Caminho do disco persistente (ou trocar pelo bucket) |
 | `AMBIENTE` | `producao` na produção e `homologacao` na homologação (faixa "Ambiente de testes" em todas as telas, com o texto de `ambiente.faixa_texto`) |
@@ -106,9 +106,9 @@ Serviço: **Brevo, plano grátis** (decisão da Paula, 04/12/2026). A conta é d
 - [x] Testes: `portal testar-email` e um "Esqueci minha senha" chegaram na caixa de entrada do Gmail, com **SPF, DKIM (recantoferrari.com.br) e DMARC aprovados** ("Mostrar original" no Gmail).
 
 **Para a produção:**
-- [ ] Gerar outra chave SMTP, **"Portal produção"** (cada ambiente com a sua; dá para trocar uma sem mexer na outra). A Brevo mostra a chave uma vez só.
-- [ ] Preencher no `producao.env` as variáveis da seção 3, com o `EMAIL_RESPONDER_PARA` da administração.
-- [ ] Testar: `portal testar-email producao seu@email.com`.
+- [x] Gerar outra chave SMTP, **"Portal produção"** (cada ambiente com a sua; dá para trocar uma sem mexer na outra). A Brevo mostra a chave uma vez só. **Feito em 06/12/2026**: variante Standard, sem expiração por data (termina em `…MghQeL`). A Brevo desativa a chave depois de **90 dias seguidos sem uso**: se a produção demorar mais que isso para abrir, gerar outra.
+- [x] Preencher no `producao.env` as variáveis da seção 3, com o `EMAIL_RESPONDER_PARA` da administração. **Em 06/12/2026** o `producao.env` foi criado (`portal configurar producao`, permissão 600) com `EMAIL_MODO=smtp`, os `SMTP_*` (chave levada por `scp` e apagada dos dois lados, sem aparecer na tela), `EMAIL_REMETENTE` e `EMAIL_REMETENTE_NOME`. `EMAIL_RESPONDER_PARA` = `condominiorecantoferrari@gmail.com` (06/12/2026).
+- [x] Testar: `portal testar-email producao seu@email.com`. Feito em 06/12/2026, 19h40, sem erro.
 - [ ] Mandar um convite de verdade e conferir se o link abre o site público (não `localhost`).
 - [ ] Apagar a senha de app do Gmail usada nos testes (myaccount.google.com/apppasswords), quando não for mais usada no computador.
 
@@ -122,7 +122,7 @@ Desde 06/12/2026, o login com Google usa o projeto **"Portal Recanto Ferrari"** 
 - [x] **Público**: Externo, **Em produção** (o portal só pede nome e e-mail: sem verificação nem limite de usuários).
 - [x] **Cliente** "Portal Recanto Ferrari" (Aplicativo da Web), ID `887228746137-ak5eflmb774fj5i0lc9c3jdv4tldlppt.apps.googleusercontent.com`, com as origens `https://portal.recantoferrari.com.br`, `https://testes.recantoferrari.com.br`, `http://localhost:5173` e `http://localhost`. Sem URI de redirecionamento; a chave secreta não é usada.
 - [x] Homologação e `.env` do computador com o ID novo (06/12/2026); botão testado na homologação.
-- [ ] Produção: o mesmo ID em `GOOGLE_CLIENT_ID` do `producao.env`.
+- [x] Produção: o mesmo ID em `GOOGLE_CLIENT_ID` do `producao.env` (06/12/2026).
 - [ ] Opcional: em **IAM**, pôr uma segunda pessoa como proprietária do projeto (o síndico ou a Paula), para o condomínio não depender de uma conta só.
 - [ ] Depois que a produção estiver funcionando: apagar o projeto antigo na conta pessoal da Paula.
 
@@ -131,7 +131,7 @@ Desde 06/12/2026, o login com Google usa o projeto **"Portal Recanto Ferrari"** 
 - [ ] Criar o `.env.production` a partir do `.env.example` e preencher `VITE_API_URL` com o endereço público da API.
 - [ ] Gerar a versão: `npm run build`. O resultado fica em `dist/`.
 - [ ] Publicar a pasta `dist/` e configurar a hospedagem para devolver `index.html` em qualquer caminho.
-- [ ] Conferir o HTTPS no site e na API.
+- [x] Conferir o HTTPS no site e na API (06/12/2026: Let's Encrypt, renovação automática; o site é gerado e publicado pelo `portal atualizar`).
 
 ## 7. Conteúdo, regras e LGPD
 
@@ -145,7 +145,9 @@ Desde 06/12/2026, o login com Google usa o projeto **"Portal Recanto Ferrari"** 
 
 - [ ] Entrar como síndico, assinar o que for preciso e conferir as configurações.
 - [ ] Cadastrar as unidades (ou importar a lista) e enviar os convites em pequenos grupos, para acompanhar se os e-mails chegam.
+- [ ] O síndico entra com o e-mail oficial, `condominiorecantoferrari@gmail.com` (`cadastro.email_sindico`; decisão da Paula, 06/12/2026): criar o síndico real com ele (`portal primeiro-sindico producao --email condominiorecantoferrari@gmail.com`), depois de limpar o banco dos testes.
 - [ ] Atribuir os cargos da gestão e o papel de administrador do site.
+- **Troca de síndico (sempre que mudar a gestão)**: 1) o síndico que sai troca o e-mail dele para um pessoal (Minha conta → Trocar o e-mail) e confirma pelo link; 2) o novo síndico troca o dele para `condominiorecantoferrari@gmail.com` (ou o síndico que sai pede pelo ícone de e-mail em Pessoas) e confirma na própria conta do condomínio; 3) em Pessoas, passa o cargo de síndico. 4) Passar a senha da conta Google do condomínio. O portal lembra dos passos (aviso em Pessoas e no Início do síndico), mas não impede.
 - [ ] Combinar com a gestão um canal para dúvidas dos moradores nas primeiras semanas.
 
 ## 9. Depois de publicado

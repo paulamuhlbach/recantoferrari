@@ -102,6 +102,10 @@ Atualizada em 09/11/2026.
   - Hoje: recebe um link novo para criar o acesso, sem precisar pedir ao síndico. Isso vale só para quem já foi aprovado.
   - Decisão:
 
+- [x] **Com qual e-mail o síndico entra?** ⚙️
+  - Decisão da Paula (06/12/2026): **sempre o `condominiorecantoferrari@gmail.com`**, a conta Google oficial do condomínio, que passa de um síndico para o outro. Assim os avisos e o histórico não mudam a cada gestão. Fica na configuração `cadastro.email_sindico`, que o síndico pode mudar. O portal só avisa quando o síndico usa outro e-mail; não impede.
+  - Na troca de síndico: o síndico que sai troca o e-mail para um pessoal; depois o novo síndico troca o dele para o do condomínio (a confirmação chega na própria conta do condomínio); por fim, o cargo passa em Pessoas. A senha da conta Google também passa para o novo síndico (ela dá acesso ao Drive dos backups e ao Google Cloud do login).
+
 - [ ] **Por quanto tempo a pessoa fica conectada sem precisar entrar de novo?**
   - Hoje: 8 horas.
   - Decisão:
@@ -180,7 +184,7 @@ Detalhes no [para-publicar.md](para-publicar.md).
 
 - [ ] **Domínio** (ex.: `portal.recantoferrari.com.br`): quem registra e paga.
 - [ ] **Hospedagem e e-mail do condomínio**: provedor e custo mensal.
-  - Hoje (decisões da Paula): VPS da Hostinger (01/11/2026) e e-mail pela Brevo, plano grátis, com o remetente `portal@recantoferrari.com.br` (04/12/2026). O custo mensal é só o da VPS. As respostas dos moradores aos e-mails do portal vão para o e-mail da administração (falta informar o endereço).
+  - Hoje (decisões da Paula): VPS da Hostinger (01/11/2026) e e-mail pela Brevo, plano grátis, com o remetente `portal@recantoferrari.com.br` (04/12/2026). O custo mensal é só o da VPS. As respostas dos moradores aos e-mails do portal vão para o Gmail do condomínio, `condominiorecantoferrari@gmail.com` (decisão da Paula, 06/12/2026).
 - [ ] **Responsável técnico** pelas senhas, pela hospedagem e pelos backups.
 - [ ] **Canal para dúvidas dos moradores** nas primeiras semanas.
 
