@@ -248,6 +248,7 @@ Detalhes no `arquitetura-mvp.md` (módulo 9). Decidido pela Paula: registram o s
 
 - [ ] **Salário mínimo de referência da multa** ⚙️
   - Hoje: R$ 1.884,75 (piso regional do RS, faixa 1, desde maio de 2026). A primeira multa é a metade (R$ 942,38) e dobra a cada reincidência do mesmo tipo, até 10 salários.
+  - Onde muda (06/12/2026): Ocorrências → aba Tipos → "Regras das multas" (síndico ou administrador do site), com o salário, o % da 1ª multa e o teto. O síndico ainda decide o valor de cada multa ao aplicar.
   - Proposta: confirmar se o Regimento fala do mínimo nacional ou do regional, e qual faixa.
   - Decisão:
 
