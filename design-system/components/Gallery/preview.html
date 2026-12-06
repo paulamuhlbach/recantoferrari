@@ -1,0 +1,31 @@
+<!-- @dsCard group="Conteúdo" height=520 -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Gallery</title>
+<style>
+  body { margin:0; padding:16px; background:var(--surface); color:var(--on-surface); font-family:var(--font-body); }
+  .caixa { max-width:560px; display:flex; flex-direction:column; gap:16px; }
+</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var R = window.RecantoFerrari, h = React.createElement;
+  function cena(fundo, piso, rot) {
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect width="600" height="400" fill="' + fundo + '"/>' +
+      '<rect y="260" width="600" height="140" fill="' + piso + '"/><text x="20" y="380" font-family="sans-serif" font-size="22" fill="#fff">' + rot + '</text></svg>';
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+  var fotos = [
+    { src: cena('#F5ECDE', '#C4A078', 'Foto de exemplo'), caption: 'Salão com as mesas montadas' },
+    { src: cena('#C8DEEE', '#7EAA5A', 'Foto de exemplo'), caption: 'Quiosque e churrasqueira' },
+    { src: cena('#C8DEEE', '#34789F', 'Foto de exemplo'), caption: 'Quadra de esportes' }
+  ];
+  function App() {
+    return h('div', { className: 'caixa' },
+      h(R.Gallery, { items: fotos, variant: 'cover', label: 'Fotos do salão de festas' }),
+      h(R.Gallery, { items: fotos, label: 'Fotos dos espaços' }));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
+</body>
+</html>
