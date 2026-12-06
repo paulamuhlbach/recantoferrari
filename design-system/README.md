@@ -17,10 +17,10 @@ O site fala com vizinhos. O tom é cordial, direto e prático.
 
 A paleta Terracota é a identidade. Azul, verde, amarelo, vermelho e roxo têm funções.
 
-- Fundo da página: `surface` (papel `#FAF7F2`). Texto: `on-surface`; texto secundário: `on-surface-variant`.
+- Fundo da página: `surface`, **branco** (`#FFFFFF`, decisão da Paula em 06/12/2026; antes, o papel `#FAF7F2`, que continua no token `paper`). Cards e blocos brancos levam sempre a borda `outline-variant`, para não sumirem no fundo. Texto: `on-surface`; texto secundário: `on-surface-variant`.
 - Ação principal: `primary` (terracota escura) com `on-primary`. Use um único botão `filled` por área da tela.
 - `accent` (terracota média) é a cor da palavra CONDOMÍNIO e dos telhados laterais. Use em sobretítulos, ícones e detalhes. Não use em texto corrido (contraste 3.3:1).
-- Areia (`surface-container`, `#EBE7E3`) é o fundo dos cards; `surface-container-high` para faixas de seção e menus.
+- `surface-container` é o fundo dos cards preenchidos e das caixas de dados dentro dos cards (ex.: "Taxa por reserva"): desde 06/12/2026 (decisão da Paula), o bege antigo do fundo (`#FAF7F2`, token `paper`), sempre com a borda `outline-variant`, porque fica perto do branco; antes, a areia `#EBE7E3` (que continua no token `sand`). `surface-container-high` para faixas de seção e menus.
 - **Destaque leve** (01/11/2026): `surface-highlight` (`#F1F7FB`, azul bem claro) com a borda `outline-highlight` (`blue-5`), no `Card` `variant="highlight"`. Uso: o aviso fixado. Texto `on-surface` (contraste acima de 13:1).
 - `secondary` (azul) para links, informação e ações secundárias. Links em texto corrido usam `link` com sublinhado.
 - `tertiary` (roxo) para eventos, assembleias, campos destacados pela administração e a situação "Adiado" de serviços.
