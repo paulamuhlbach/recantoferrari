@@ -115,12 +115,15 @@ Serviço: **Brevo, plano grátis** (decisão da Paula, 04/12/2026). A conta é d
 
 ## 5. Login com Google
 
-O projeto "Recanto Ferrari" no Google Cloud e o ID do cliente foram criados em 19/10/2026, para testes.
+Desde 06/12/2026, o login com Google usa o projeto **"Portal Recanto Ferrari"** (ID `portal-recanto-ferrari`) no Google Cloud da **conta do condomínio**. O projeto antigo, de 19/10/2026, ficou na conta pessoal da Paula e só serviu para os testes. Quem já tinha ligado a conta Google continua entrando: o portal guarda o identificador da conta Google, que é o mesmo em qualquer projeto.
 
-- [ ] Em **Google Auth Platform → Clientes**, abrir o cliente e adicionar o endereço público do site em **Origens JavaScript autorizadas** (ex.: `https://portal.recantoferrari.com.br`). As origens `localhost` podem continuar para desenvolvimento.
-- [ ] Em **Google Auth Platform → Branding**, conferir o nome do app, o logo, o e-mail de suporte e os links da página inicial e da política de privacidade do portal.
-- [ ] Em **Público**, clicar em **Publicar app**. Enquanto ele estiver "Em teste", só entram os e-mails da lista de usuários de teste. O portal só pede nome, e-mail e foto, então o Google não exige verificação.
-- [ ] Opcional: trocar o dono do projeto no Google Cloud para uma conta do condomínio, mantendo a Paula como administradora.
+- [x] Projeto criado na conta do condomínio; **Branding** sem logo (com logo, o Google exige verificação), com a página inicial `https://portal.recantoferrari.com.br`, a política `.../documentos/politica`, os termos `.../documentos/termos` e o domínio autorizado `recantoferrari.com.br`.
+- [x] **Público**: Externo, **Em produção** (o portal só pede nome e e-mail: sem verificação nem limite de usuários).
+- [x] **Cliente** "Portal Recanto Ferrari" (Aplicativo da Web), ID `887228746137-ak5eflmb774fj5i0lc9c3jdv4tldlppt.apps.googleusercontent.com`, com as origens `https://portal.recantoferrari.com.br`, `https://testes.recantoferrari.com.br`, `http://localhost:5173` e `http://localhost`. Sem URI de redirecionamento; a chave secreta não é usada.
+- [x] Homologação e `.env` do computador com o ID novo (06/12/2026); botão testado na homologação.
+- [ ] Produção: o mesmo ID em `GOOGLE_CLIENT_ID` do `producao.env`.
+- [ ] Opcional: em **IAM**, pôr uma segunda pessoa como proprietária do projeto (o síndico ou a Paula), para o condomínio não depender de uma conta só.
+- [ ] Depois que a produção estiver funcionando: apagar o projeto antigo na conta pessoal da Paula.
 
 ## 6. Site
 

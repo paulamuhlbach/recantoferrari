@@ -130,6 +130,7 @@ Marque o que funcionou e anote o que estranhar: palavra difícil, botão que nã
 
 - [ ] **Celular:** no navegador do computador, aperte F12 e escolha a visão de celular (ou abra pelo celular na mesma rede, rodando o site com `npm run dev -- --host`). Nenhuma tela deve ter rolagem para o lado.
 - [ ] **Esqueci minha senha:** o link aparece no terminal do backend.
+- [ ] **Trocar o e-mail (06/12/2026):** como Ana (casa 14), em Minha conta → Trocar o e-mail, peça a troca; o link aparece no terminal do backend (`/confirmar-email/...`). Antes de abrir, entre de novo com o e-mail antigo (ainda vale). Abra o link, confirme e entre com o e-mail novo; o terminal mostra o aviso para o e-mail antigo. Depois: como Ana (perfil principal), o ícone de e-mail em Minha casa troca o de outro morador; como Marta (conselho) ou Juliana (administradora), o ícone aparece em Pessoas; como Beatriz (administradora do site sem o termo), não aparece. Tente também um e-mail que já é de outra pessoa (deve recusar).
 - [ ] **Configurações:** como síndico, em `http://127.0.0.1:8000/docs` (rotas `/configuracoes`), mudar um prazo ou um texto de e-mail e ver o efeito.
 
 ## 6. Anotar os resultados
