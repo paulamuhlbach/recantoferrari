@@ -184,7 +184,7 @@ textarea.rf-field-input { resize: vertical; }
   color: var(--on-surface); font-family: var(--font-body); text-decoration: none; min-width: 0;
 }
 .rf-card-elevated { background: var(--surface-container); border: 1px solid var(--primary); box-shadow: var(--elevation-1); }
-.rf-card-filled { background: var(--surface-container); border: 1px solid transparent; }
+.rf-card-filled { background: var(--surface-container); border: 1px solid var(--outline-variant); }
 .rf-card-outlined { background: var(--surface-container-lowest); border: 1px solid var(--outline-variant); }
 /* Destaque (01/11/2026): azul bem claro, sem sombra. Ex.: aviso fixado no mural e no Início. */
 .rf-card-highlight { background: var(--surface-highlight); border: 1px solid var(--outline-highlight); }
