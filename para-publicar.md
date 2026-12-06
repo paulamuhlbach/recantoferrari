@@ -37,7 +37,8 @@ A ordem definida pela Paula, com as sugestões aceitas para cada etapa.
 ## 1. Decisões antes de começar
 
 - [x] **Domínio**: `recantoferrari.com.br`, já registrado pela Paula (01/11/2026).
-- [ ] **Endereços** (sugestão, a confirmar): produção em `portal.recantoferrari.com.br` e homologação em `testes.recantoferrari.com.br`, cada um com a API no mesmo endereço, em `/api` (sem um subdomínio só para a API e sem CORS). No DNS, os dois apontam para o IP da VPS.
+- [x] **Endereços**: produção em `portal.recantoferrari.com.br` e homologação em `testes.recantoferrari.com.br`, cada um com a API no mesmo endereço, em `/api` (sem um subdomínio só para a API e sem CORS). No DNS, os dois apontam para o IP da VPS.
+- [ ] `recantoferrari.com.br` e `www.recantoferrari.com.br` levando ao portal (pedido da Paula, 06/12/2026): registros A no Registro.br para o IP da VPS e os dois em `DOMINIOS_REDIRECIONAR` no `proxy.env` (ver `deploy/README.md` do backend).
 - [x] **Hospedagem** (decisão da Paula, 01/11/2026): **VPS da Hostinger, plano KVM 2** (2 vCPU, 8 GB de RAM, 100 GB NVMe), **servidor no Brasil**, **Ubuntu sem painel**. Na mesma VPS ficam a API, o site, o PostgreSQL e os arquivos, com **dois ambientes separados** (homologação e produção), cada um com o seu banco e a sua pasta de arquivos.
   - Comparadas em 01/11/2026: Render (gerenciada, em dólar, cerca de 2 a 4 vezes mais cara com os dois ambientes), Square Cloud (gerenciada e brasileira, mas nova e focada em bots; os arquivos exigiriam mudar o código), Magalu Cloud (mais trabalhosa de montar) e Locaweb (sem vantagem sobre a Hostinger). A Hostinger compartilhada não roda Python: tem que ser VPS.
   - É autogerenciada: atualizações do sistema, segurança, HTTPS e backups ficam com o responsável técnico. A instalação fica automatizada (Docker, HTTPS automático, backup diário fora da VPS, roteiro de atualização).
