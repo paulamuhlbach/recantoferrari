@@ -938,11 +938,63 @@
       }));
   }
 
+  /* ---------- Gallery: fotos de um lugar (06/12/2026: salão de festas, quiosque, quadra) ----------
+     variant "cover": a primeira foto grande, com o botão "Ver as N fotos"; "grid" (padrão): as miniaturas.
+     Clicar abre o visualizador: a foto inteira, a legenda, "2 de 5", setas e Fechar (Esc, ← e → no teclado). */
+  function Gallery(props) {
+    var items = (props.items || []).filter(function (it) { return it && it.src; });
+    var estado = React.useState(-1), aberta = estado[0], setAberta = estado[1];
+    var fecharRef = React.useRef(null);
+    var total = items.length;
+    var label = props.label || 'Fotos';
+    React.useEffect(function () {
+      if (aberta < 0) return undefined;
+      function tecla(e) {
+        if (e.key === 'Escape') setAberta(-1);
+        else if (e.key === 'ArrowRight') setAberta(function (i) { return (i + 1) % total; });
+        else if (e.key === 'ArrowLeft') setAberta(function (i) { return (i - 1 + total) % total; });
+      }
+      document.addEventListener('keydown', tecla);
+      if (fecharRef.current) fecharRef.current.focus();
+      return function () { document.removeEventListener('keydown', tecla); };
+    }, [aberta >= 0, total]);
+    if (!total) return props.empty ? h('p', { className: cx('rf-gallery-empty', props.className) }, props.empty) : null;
+    function abrir(i) { return function () { setAberta(i); }; }
+    function foto(it, i, extra) {
+      return h('button', { key: i, type: 'button', className: cx('rf-gallery-thumb', 'rf-state', extra), onClick: abrir(i),
+        'aria-label': 'Abrir a foto ' + (i + 1) + ' de ' + total + (it.caption ? ': ' + it.caption : '') },
+        h('img', { src: it.src, alt: it.alt || it.caption || '', loading: 'lazy' }));
+    }
+    var corpo;
+    if (props.variant === 'cover') {
+      corpo = h('div', { className: 'rf-gallery-cover' }, foto(items[0], 0, 'rf-gallery-capa'),
+        total > 1 ? h('button', { type: 'button', className: 'rf-gallery-mais rf-state', onClick: abrir(0) },
+          h(Icon, { name: 'photo_camera', size: 18 }), 'Ver as ' + total + ' fotos') : null);
+    } else {
+      corpo = h('div', { className: 'rf-gallery-grid' }, items.map(function (it, i) { return foto(it, i); }));
+    }
+    var atual = aberta >= 0 ? items[aberta] : null;
+    var visor = atual ? h('div', { className: 'rf-gallery-viewer', role: 'dialog', 'aria-modal': 'true', 'aria-label': label + ': foto ' + (aberta + 1) + ' de ' + total,
+        onClick: function (e) { if (e.target === e.currentTarget) setAberta(-1); } },
+      h('div', { className: 'rf-gallery-viewer-top' },
+        h('span', { className: 'rf-gallery-count' }, (aberta + 1) + ' de ' + total),
+        h('button', { type: 'button', ref: fecharRef, className: 'rf-gallery-close rf-state', onClick: function () { setAberta(-1); } },
+          h(Icon, { name: 'close', size: 24 }), h('span', null, 'Fechar'))),
+      h('figure', { className: 'rf-gallery-figure' },
+        h('img', { src: atual.src, alt: atual.alt || atual.caption || '' }),
+        atual.caption ? h('figcaption', null, atual.caption) : null),
+      total > 1 ? h('button', { type: 'button', className: 'rf-gallery-nav rf-gallery-prev rf-state', 'aria-label': 'Foto anterior',
+        onClick: function () { setAberta((aberta - 1 + total) % total); } }, h(Icon, { name: 'chevron_left', size: 32 })) : null,
+      total > 1 ? h('button', { type: 'button', className: 'rf-gallery-nav rf-gallery-next rf-state', 'aria-label': 'Próxima foto',
+        onClick: function () { setAberta((aberta + 1) % total); } }, h(Icon, { name: 'chevron_right', size: 32 })) : null) : null;
+    return h('div', { className: cx('rf-gallery', props.className), role: 'group', 'aria-label': label }, corpo, visor);
+  }
+
   window.RecantoFerrari = Object.assign(window.RecantoFerrari || {}, {
     Logo: Logo, Icon: Icon, Button: Button, IconButton: IconButton, Chip: Chip, TextField: TextField,
     Select: Select, Checkbox: Checkbox, Switch: Switch, Card: Card, ListItem: ListItem, Badge: Badge, Alert: Alert, Banner: Banner,
     Dialog: Dialog, TopAppBar: TopAppBar, Tabs: Tabs, Calendar: Calendar, DateField: DateField, MonthField: MonthField, TimeField: TimeField, DataTable: DataTable,
     Menu: Menu, NavigationDrawer: NavigationDrawer, Footer: Footer, Hero: Hero, RadioGroup: RadioGroup, FileUpload: FileUpload,
-    MapEmbed: MapEmbed
+    MapEmbed: MapEmbed, Gallery: Gallery
   });
 })();

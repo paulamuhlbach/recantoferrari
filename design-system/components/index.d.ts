@@ -170,3 +170,9 @@ export interface MapEmbedProps { /** Endereço buscado no Google Maps (rua, núm
   /** Aproximação do Google Maps (padrão 16, rua). */ zoom?: number; className?: string; }
 /** Mapa do Google Maps incorporado, a partir de um endereço (iframe de busca, sem chave de API). Largura total do contêiner. */
 export declare function MapEmbed(props: MapEmbedProps): React.ReactElement | null;
+
+export interface GalleryItem { /** Endereço da imagem (no site, o arquivo baixado com o login). */ src: string; /** Texto alternativo (padrão: a legenda). */ alt?: string; /** Legenda curta, mostrada no visualizador. */ caption?: string; }
+export interface GalleryProps { items: GalleryItem[]; /** grid (padrão): miniaturas; cover: a primeira foto grande com "Ver as N fotos". */ variant?: 'grid' | 'cover';
+  /** Nome do conjunto para leitores de tela (ex.: "Fotos do Quiosque"). */ label?: string; /** Texto quando não há fotos (sem ele, não mostra nada). */ empty?: React.ReactNode; className?: string; }
+/** Fotos de um lugar (06/12/2026). Clicar abre o visualizador com a foto inteira, a legenda, a contagem, as setas e Fechar. */
+export declare function Gallery(props: GalleryProps): React.ReactElement | null;
