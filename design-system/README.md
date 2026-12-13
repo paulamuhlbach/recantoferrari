@@ -71,6 +71,7 @@ Escala (Material 3): `display-*` para hero; `headline-large` para o título da p
 - Histórico: `history` (registro de atividades de uma pessoa e a tela Registro de atividades).
 - Senha: `key` ("Trocar a senha" no menu da conta). `lock` fica para sigilo (termo de confidencialidade, denúncias).
 - Datas: `calendar_month` (campos de data e mês) e `schedule` (campo de hora), 01/11/2026.
+- Avisos pelo WhatsApp: `content_copy` no botão "Copiar o texto" do diálogo "Enviar pelo WhatsApp" (13/12/2026).
 - Ouvidoria: `campaign` (megafone) no card "Ouvidoria" da aba Para gestão (01/11/2026); `help` abre o "Como funciona".
 - Ícones de serviço (`Icon.servicos`): `grass`, `pest_control`, `plumbing`, `cleaning_services` e `event` (genérico). Quem cadastra o serviço escolhe o ícone numa lista; nada fica fixo no código.
 

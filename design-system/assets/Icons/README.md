@@ -10,4 +10,5 @@ Desenhos oficiais do Material Icons (Apache 2.0, pacote `@material-design-icons/
 - `compost.svg` (orgânico), `recycling.svg` (reciclável), `location_on.svg` (endereço, ex.: ecoponto), `help.svg` (ajuda curta): coleta de lixo.
 - `campaign.svg`: megafone da Ouvidoria (card "Ouvidoria" da aba Para gestão, 01/11/2026).
 - `calendar_month.svg` (data e mês) e `schedule.svg` (hora): campos `DateField`, `MonthField` e `TimeField` (01/11/2026).
+- `content_copy.svg`: copiar o texto do aviso pronto (diálogo "Enviar pelo WhatsApp", 13/12/2026).
 - Para um ícone novo, copie o SVG oficial do pacote; nunca redesenhe à mão.
