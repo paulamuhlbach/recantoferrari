@@ -22,6 +22,8 @@ Pontos para a reunião com o síndico e o Conselho, em forma de checklist: [deci
 ## Publicação:
 Como testar no computador com o condomínio de exemplo (dados fictícios, logins de cada perfil e roteiro de testes): [testes-locais.md](testes-locais.md).
 
+Cláusulas sugeridas sobre os avisos pelo WhatsApp, para a política de privacidade e os termos de uso (revisão jurídica antes de publicar): [whatsapp-politica-termos.md](whatsapp-politica-termos.md).
+
 O que fazer quando o portal for para o ar (domínio, hospedagem, banco, e-mail, login com Google, LGPD): [para-publicar.md](para-publicar.md).
 
 ## Interface:

@@ -277,6 +277,26 @@ Detalhes no `arquitetura-mvp.md` (módulo 9). Decidido pela Paula: registram o s
 
 ---
 
+## 13. Avisos pelo WhatsApp (12/12/2026)
+
+Detalhes no `arquitetura-mvp.md` (módulo 3). Decidido pela Paula: duas etapas. **Etapa 1 (pronta): envio manual**, sem custo, pelo WhatsApp Business do condomínio numa lista de transmissão; o aceite vale para todos com login; o convite aparece no Início dos moradores, com "Agora não"; o rodapé padrão é "Para falar com a gestão, use a Ouvidoria no portal."; o número do condomínio fica vazio por enquanto. **Etapa 2: API oficial da Meta**, com chip exclusivo e envio automático, depois da autorização do síndico.
+
+- [ ] **Número e celular do condomínio**
+  - Proposta: um celular do condomínio com o WhatsApp Business, guardado com o síndico; o número vai nas configurações (Lista do WhatsApp → Configurações). Sem o número, os moradores não conseguem salvar o contato, e a lista de transmissão só chega a quem salvou.
+  - Decisão:
+
+- [ ] **Quem envia os avisos**
+  - Proposta: síndico, subsíndico e administrador do site (padrão de `whatsapp.cargos_envio`).
+  - Decisão:
+
+- [ ] **Texto do aceite, política de privacidade e termos de uso**
+  - Proposta: revisão jurídica das cláusulas sugeridas em `whatsapp-politica-termos.md` antes de ligar o modo manual em produção.
+  - Decisão:
+
+- [ ] **Etapa 2: API oficial da Meta**
+  - Proposta: avaliar quando a lista passar de 256 pessoas (limite da lista de transmissão) ou quando o envio manual pesar. Precisa de chip exclusivo, conta na Meta e modelo de mensagem aprovado; custo por conversa.
+  - Decisão:
+
 ## Para a Paula decidir (não precisa da reunião)
 
 - [ ] Ações das tabelas de Unidades e dos cartões de pets: trocar os botões de texto por ícones, como em Minha casa.
