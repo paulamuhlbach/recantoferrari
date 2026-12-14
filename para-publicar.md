@@ -2,35 +2,40 @@
 
 Lista do que precisa ser feito quando o portal sair da máquina de desenvolvimento e for para o ar. Vale para a primeira publicação; marque cada item quando estiver pronto. Os testes até agora rodaram com SQLite, o Gmail pessoal e o site em `localhost`, e nada disso vai para a produção.
 
-Atualizada em 05/12/2026.
+Atualizada em 12/12/2026.
 
 ## 0. Roteiro até a produção (combinado em 31/10/2026)
 
 A ordem definida pela Paula, com as sugestões aceitas para cada etapa.
 
-1. [ ] **Testar bem no computador da Paula** com os dados fictícios completos ([testes-locais.md](testes-locais.md)).
+1. [x] **Testar bem no computador da Paula** com os dados fictícios completos ([testes-locais.md](testes-locais.md)).
    - Cada problema vai para uma lista única (issue no GitHub ou planilha), com prioridade: **impede o uso** (corrigir antes de publicar), **atrapalha** (corrigir antes do passo 4) ou **ideia** (fica para depois).
    - Testar também num celular de verdade (`npm run dev -- --host`, na mesma rede).
-2. [ ] **Fazer os ajustes** da lista (os de "impede o uso" e "atrapalha").
-3. [ ] **Publicar a homologação**: um ambiente de testes no servidor, com os mesmos dados fictícios.
+2. [x] **Fazer os ajustes** da lista (os de "impede o uso" e "atrapalha"). Feitos até 06/12/2026 (reservas do salão, Ocorrências, fotos dos espaços, troca de e-mail, e-mail oficial do síndico, bibliotecas atualizadas).
+3. [x] **Publicar a homologação** (no ar desde 01/11/2026, em `testes.recantoferrari.com.br`): um ambiente de testes no servidor, com os mesmos dados fictícios.
    - Dois ambientes, cada um com o seu banco e a sua pasta de arquivos: **homologação** (dados fictícios, para testar sempre) e **produção** (banco novo e vazio). Não se "limpa" a homologação para virar produção, porque fotos, anexos, e-mails e o registro de atividades deixariam restos.
    - Faixa **"Ambiente de testes"** em todas as telas da homologação, ligada por configuração.
    - E-mails da homologação vão **todos para uma caixa de testes** (os endereços `@example.com` não recebem nada, e os e-mails reais dos testadores ficam fora da base).
 4. [ ] **Síndico e demais pessoas reais testam** na homologação, com os logins fictícios.
    - Roteiro curto por perfil (adaptado do `testes-locais.md`), formulário simples de retorno e prazo de cerca de duas semanas.
    - Reunião com o síndico e o conselho para fechar o [decisoes-gestao.md](decisoes-gestao.md) vendo o site funcionando.
+   - Situação (12/12/2026): o síndico aprovou subir o portal como está (09/11/2026) e o conselho não se manifestou; a rodada de testes da gestão na homologação e a reunião ainda não foram registradas.
 5. [ ] **Ajustes** depois do uso deles, testados primeiro na homologação.
-6. [ ] **Criar a produção**: banco novo e vazio (ver a seção 2), sem nada da homologação. A homologação continua no ar para os próximos testes.
-7. [ ] **Site valendo para uso real**: backup automático ligado e uma restauração testada, casas reais importadas de uma planilha, convites em pequenos grupos, comunicado aos moradores com um passo a passo curto e canal para dúvidas nas primeiras semanas, login do Google publicado (seções 2 a 8).
+6. [x] **Criar a produção**: banco novo e vazio (ver a seção 2), sem nada da homologação. A homologação continua no ar para os próximos testes. **No ar desde 06/12/2026, só para os testes da Paula** (`https://portal.recantoferrari.com.br`, com ela como síndica); falta limpar o banco antes dos dados reais (seção 8).
+7. [ ] **Site valendo para uso real**: ~~backup automático ligado e uma restauração testada~~ (feitos em 06/12/2026), casas reais importadas de uma planilha, convites em pequenos grupos, comunicado aos moradores com um passo a passo curto e canal para dúvidas nas primeiras semanas, login do Google publicado (seções 2 a 8).
 8. [ ] **Fase 4** (WhatsApp, apps externos configuráveis e botão "Pagar o condomínio"), testada primeiro na homologação.
 
 **Adiantar durante os passos 1 e 2** (coisas que demoram e não dependem dos testes):
 - [x] E-mail do condomínio no domínio `recantoferrari.com.br` (que a Paula já tem), com DKIM e DMARC no DNS (sem isso, os convites caem no spam). **Feito em 04/12/2026 com a Brevo** (ver a seção 4).
-- [ ] Revisão jurídica do termo de confidencialidade, da política de privacidade e dos termos de uso, e a cláusula de proteção de dados no contrato com a Auxiliadora Predial.
+- [ ] **(trava a abertura)** Revisão jurídica do termo de confidencialidade, da política de privacidade e dos termos de uso, e a cláusula de proteção de dados no contrato com a Auxiliadora Predial.
 - [x] Escolha da hospedagem: **VPS da Hostinger** (decisão da Paula, 01/11/2026). Ver a seção 1.
 
 **Adiantar durante o passo 4** (para a Fase 4 começar sem espera):
 - [ ] Escolher o provedor de WhatsApp, verificar a empresa na Meta e pedir a aprovação dos modelos de mensagem (leva semanas).
+
+**Pendências curtas (12/12/2026)**:
+- [ ] Conferir no navegador as telas de reserva do salão na homologação (fila de pedidos, dia bloqueado, casa suspensa).
+- [ ] Levar à gestão as decisões em aberto de [decisoes-gestao.md](decisoes-gestao.md), incluindo a seção 12 (Ocorrências: salário mínimo de referência, prazo de recurso, dias até a carta e textos oficiais) e a taxa e o Anexo I do salão.
 
 **A desenvolver para este roteiro**: ~~faixa "Ambiente de testes" e e-mails para a caixa de testes (passo 3)~~ feito em 01/11/2026 (`AMBIENTE=homologacao` e `EMAIL_CAIXA_TESTES`, ver a seção 3); importação das casas por planilha (passo 7); arquivos de publicação para o provedor escolhido, com homologação e produção separadas.
 
@@ -59,7 +64,9 @@ A ordem definida pela Paula, com as sugestões aceitas para cada etapa.
 - [x] Cópia no Drive do condomínio e criptografada (06/12/2026): destino `backup-cripto:` (rclone `crypt`, conteúdo e nomes criptografados) por cima do Google Drive do condomínio, porque os backups da produção terão dados reais dos moradores. As duas senhas da criptografia ficam no cofre de senhas da Paula: sem elas, ninguém abre os backups. Restauração testada na homologação.
 - [x] Testar uma restauração pelo menos uma vez (na homologação, com um backup trazido do Drive). Feito em 06/12/2026, 19h38 (`portal restaurar`, que pede para digitar RESTAURAR): 77 usuários e 410 arquivos iguais aos de antes, login funcionando.
 - [x] Conferir o cron das tarefas diárias (lembrete da véspera das reservas do salão, `portal tarefas`, às 8h; ver `deploy/README.md` no backend). Conferido em 06/12/2026: `portal backup todos` às 3h e `portal tarefas todos` às 8h, os dois com a produção. Backup da produção com cópia em `backup-cripto:producao`.
-- [ ] Não levar o `condominio.db` de desenvolvimento: ele só tem dados de teste.
+- [x] Não levar o `condominio.db` de desenvolvimento: ele só tem dados de teste. (A produção nasceu com banco PostgreSQL novo em 06/12/2026.)
+- [x] Lixeira do OneDrive esvaziada (arquivo das senhas), em 12/12/2026.
+- [ ] Drive pessoal da Paula: apagar a pasta `recantoferrari-backups` e, opcional, tirar o acesso do rclone na conta pessoal do Google. A Paula decidiu deixar para mais tarde (12/12/2026).
 - [ ] **Nunca rodar `dados_ficticios.py` no banco de produção**: ele cria o condomínio de exemplo e, com `--apagar`, apaga tudo. O script recusa bancos que não sejam SQLite, a menos que se passe `--permitir-outro-banco`.
 
 ## 3. Variáveis do `.env` da API (produção)
@@ -128,9 +135,9 @@ Desde 06/12/2026, o login com Google usa o projeto **"Portal Recanto Ferrari"** 
 
 ## 6. Site
 
-- [ ] Criar o `.env.production` a partir do `.env.example` e preencher `VITE_API_URL` com o endereço público da API.
-- [ ] Gerar a versão: `npm run build`. O resultado fica em `dist/`.
-- [ ] Publicar a pasta `dist/` e configurar a hospedagem para devolver `index.html` em qualquer caminho.
+- [x] Criar o `.env.production` a partir do `.env.example` e preencher `VITE_API_URL` com o endereço público da API. (Site e API no mesmo endereço, em `/api`; o `portal atualizar` cuida disso.)
+- [x] Gerar a versão: `npm run build`. O resultado fica em `dist/`. (Feito pelo `portal atualizar`.)
+- [x] Publicar a pasta `dist/` e configurar a hospedagem para devolver `index.html` em qualquer caminho. (No ar em 06/12/2026.)
 - [x] Conferir o HTTPS no site e na API (06/12/2026: Let's Encrypt, renovação automática; o site é gerado e publicado pelo `portal atualizar`).
 
 ## 7. Conteúdo, regras e LGPD
